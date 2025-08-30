@@ -1,6 +1,6 @@
 const myLibrary = []
-const container = document.getElementsByClassName("container")
-const addBookCard = document.getElementById("add-book")
+const container = document.querySelector(".container")
+const addBookCard = document.getElementById('add-book')
 
 function Book(title, author, pages, hasRead) {
     if (!new.target) {
@@ -28,14 +28,17 @@ function addBookToLibrary(title, author, pages, hasRead) {
 }
 
 function selectAdd() {
-    addBookCard.innerHTML()
+    addBookCard.style.backgroundColor= "red"
 }
 
 
 //insert to html
 function displayBooks(arr) {
     for (let i = 0; i < arr.length; i++) {
-        document.getElementsByClassName("container").innerHTML("<div class='card'><h3>" +arr[i].title+ "</h3><h3>" +arr[i].author+ "</h3><h3>" +arr[i].pages+ " pages</h3><h3>" +arr[i].beenRead()+ "</h3></div>");
+        container.innerHTML+=("<div class='card'><h3>" +arr[i].title+ "</h3><h3>" +arr[i].author+ "</h3><h3>" +arr[i].pages+ " pages</h3><h3>" +arr[i].beenRead()+ "</h3></div>");
     }
 }
 
+addBookCard.addEventListener('click', function() {
+    addBookCard.style.backgroundColor = "red"
+});
