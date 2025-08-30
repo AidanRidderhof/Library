@@ -1,4 +1,6 @@
 const myLibrary = []
+const container = document.getElementsByClassName("container")
+const addBookCard = document.getElementById("add-book")
 
 function Book(title, author, pages, hasRead) {
     if (!new.target) {
@@ -10,9 +12,6 @@ function Book(title, author, pages, hasRead) {
     this.hasRead=hasRead;
     this.ID=crypto.randomUUID()
 
-    this.info = function() {
-        return this.title + " by " + this.author + ", " + this.pages + " pages ," + (this.hasRead ? " has been read" : " not read yet");
-    }
     this.beenRead = function() {
         return this.hasRead ? "Has read" : "Not read"
     }
@@ -27,6 +26,11 @@ function addBookToLibrary(title, author, pages, hasRead) {
   myLibrary.push(book);
   return book;
 }
+
+function selectAdd() {
+    addBookCard.innerHTML()
+}
+
 
 //insert to html
 function displayBooks(arr) {
