@@ -1,6 +1,20 @@
 const myLibrary = []
 const container = document.querySelector(".container")
 
+class Books {
+    constructor(title, author, pages, hasRead) {
+        this.title = title
+        this.author = author
+        this.pages = pages
+        this.hasRead = hasRead
+        this.ID = crypto.randomUUID()
+
+        this.beenRead = function() {
+            return this.hasRead ? "Has read" : "Not read"
+        }
+    }
+}
+
 function Book(title, author, pages, hasRead) {
     if (!new.target) {
     throw Error("You must use the 'new' operator to call the constructor");
