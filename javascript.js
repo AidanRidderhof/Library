@@ -57,17 +57,17 @@ function openForm() {
     if (!addBookCard.querySelector('form')) {
         addBookCard.innerHTML=`<form id="add-book-form">
             <label for="title">Title</label>
-            <input type="text" id="title">
+            <input type="text" id="title" required>
 
             <label for="author">Author</label>
-            <input type="text" id="author">
+            <input type="text" id="author" required>
 
             <label for="pages">Pages</label>
-            <input type="text" id="pages">
+            <input type="text" id="pages" required>
 
             <p>Have you read?</p>
             <label for="read">Yes</label>
-            <input type="radio" id="read" name="has-read" value="true">
+            <input type="radio" id="read" name="has-read" value="true" required>
             <label for="not-read">No</label>
             <input type="radio" id="not-read" name="has-read" value="false">
 
@@ -75,6 +75,44 @@ function openForm() {
             <input type="submit" value="Submit">
         </form>`
     }
+
+    const title = document.getElementById("title")
+    title.addEventListener("input", () => {
+        if (title.validity.valueMissing) {
+            title.setCustomValidity("Title required");
+        } else {
+            title.setCustomValidity("");
+        }
+    });
+
+    const author = document.getElementById("author")
+    author.addEventListener("input", () => {
+        if (author.validity.valueMissing) {
+            author.setCustomValidity("Author required");
+        } else {
+            author.setCustomValidity("");
+        }
+    });
+
+    /* const hasRead = document.getElementById("has-read")
+    hasRead.addEventListener("input", () => {
+        if (hasRead.validity.valueMissing) {
+            hasRead.setCustomValidity("Have you read this book?");
+        } else {
+            hasRead.setCustomValidity("");
+        }
+    }); */
+
+    const pages = document.getElementById("pages")
+    pages.addEventListener("input", () => {
+        if (pages.validity.valueMissing) {
+            pages.setCustomValidity("Number of pages required");
+        } else {
+            pages.setCustomValidity("");
+        }
+    });
+    
+    
 }
 
 
